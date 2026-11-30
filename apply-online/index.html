@@ -139,7 +139,7 @@
             <div class="app-note-plain"><p>You are applying to Thurmont Village, 15A Sunny Close, Thurmont, MD 21788.</p></div>
             <fieldset class="field"><legend>How many bedrooms do you need?</legend>
               <label class="choice"><input type="radio" name="bedrooms" value="2 bedrooms" /> 2 bedrooms</label>
-            </fieldset>
+            </fieldset><div class="app-occupancy" data-occupancy="{&quot;field&quot;:&quot;bedrooms&quot;,&quot;available&quot;:[2],&quot;options&quot;:{&quot;2 bedrooms&quot;:2},&quot;propertyName&quot;:&quot;Thurmont Village&quot;,&quot;phone&quot;:&quot;(301) 271-9800&quot;}"><p class="field-hint">How many people can live in each size of home here:</p><ul class="app-occupancy-limits"><li>2-bedroom home: 2 to 4 people</li></ul><p class="field-hint">Count everyone who will live in the home, including a baby you are expecting and a live-in aide.</p><div class="app-occupancy-warning" data-occupancy-warning role="status" aria-live="polite" hidden></div></div>
             <fieldset class="field"><legend>Does anyone in your household need an accessible or adapted home?</legend>
               <label class="choice"><input type="radio" name="accessible_need" value="Yes" /> Yes</label>
               <label class="choice"><input type="radio" name="accessible_need" value="No" /> No</label>
@@ -395,6 +395,7 @@
           <section class="app-section app-section-certify">
             
           <div class="cf-turnstile" data-sitekey="0x4AAAAAADxeW400h9DXIipp" data-theme="light"></div>
+            <div class="app-occupancy-warning" data-occupancy-warning role="status" aria-live="polite" hidden></div>
             <div class="form-status" role="status" aria-live="polite" hidden></div>
             <button type="submit" class="btn btn-primary btn-xl">Submit application</button>
             <p class="form-fallback-note">Prefer to apply on paper? <a href="/apply/">Get the paper application on our Apply page</a>, or call <a href="tel:+13012719800">(301) 271-9800</a> during Monday and Wednesday, 10:00 AM–3:00 PM, closed for lunch 12:00–1:00 PM; Friday by appointment only (Eastern Time) and we will help you.</p>
@@ -465,6 +466,7 @@
   </footer>
   <script src="/assets/js/nav.js" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+  <script src="/assets/js/occupancy.js" defer></script>
   <script src="/assets/js/application.js" defer></script>
 </body>
 </html>

@@ -183,6 +183,81 @@
   populate();
 })();
 
+// Household size vs. bedroom size (assets/js/occupancy.js holds the limits and
+// the wording). Warns under the bedroom question and again above the Submit
+// button. It WARNS ONLY: nothing here touches validity, required fields, the
+// submit button or the submit handler, so an application is never held back
+// for household size (7 CFR 3560.154(f)(1): every application goes on the list).
+(function () {
+  var occ = window.FMCOccupancy;
+  var form = document.querySelector('.application-form');
+  if (!occ || !form) return;
+  var block = form.querySelector('[data-occupancy]');
+  if (!block) return;
+  var cfg;
+  try { cfg = JSON.parse(block.getAttribute('data-occupancy')); } catch (e) { return; }
+  var boxes = form.querySelectorAll('[data-occupancy-warning]');
+
+  // Household size = rows in the Family Summary ("members") list. The head of
+  // household row always counts; any other row counts once something is typed
+  // or chosen in it, so an empty row just added does not change the count.
+  function householdSize() {
+    var items = form.querySelector('[data-repeater="members"] .app-repeater-items');
+    if (!items) return 0;
+    var rows = items.children, n = 0;
+    for (var i = 0; i < rows.length; i++) {
+      if (i === 0) { n++; continue; }
+      var ctrls = rows[i].querySelectorAll('input, select, textarea'), filled = false;
+      for (var j = 0; j < ctrls.length; j++) {
+        var t = (ctrls[j].type || '').toLowerCase();
+        if (t === 'checkbox' || t === 'radio') { if (ctrls[j].checked) filled = true; }
+        else if ((ctrls[j].value || '').trim()) filled = true;
+      }
+      if (filled) n++;
+    }
+    return n;
+  }
+
+  function pickedBeds() {
+    var radios = form.querySelectorAll('input[name="' + cfg.field + '"]');
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked && cfg.options && cfg.options[radios[i].value] != null) return cfg.options[radios[i].value];
+    }
+    return null;
+  }
+
+  // Say nothing until the applicant has started: a bedroom size is picked, or
+  // the head of household's name is filled in (otherwise a one-person warning
+  // would greet everyone at a property with no one-bedroom homes on page load).
+  function started() {
+    if (pickedBeds() != null) return true;
+    var head = form.querySelector('input[name="members_0_name"]');
+    return !!(head && (head.value || '').trim());
+  }
+
+  function render() {
+    var res = started() ? occ.check(householdSize(), pickedBeds(), cfg.available) : { kind: 'none' };
+    var paras = occ.messages(res, { propertyName: cfg.propertyName, phone: cfg.phone });
+    Array.prototype.forEach.call(boxes, function (box) {
+      box.innerHTML = '';
+      box.className = 'app-occupancy-warning' + (res.kind === 'no-fit' ? ' is-strong' : '');
+      paras.forEach(function (t) {
+        var p = document.createElement('p');
+        p.textContent = t;
+        box.appendChild(p);
+      });
+      box.hidden = !paras.length;
+    });
+  }
+
+  form.addEventListener('change', render);
+  form.addEventListener('input', function (e) {
+    if (e.target && /^members_\d+_/.test(e.target.name || '')) render();
+  });
+  document.addEventListener('repeater:changed', function () { setTimeout(render, 0); });
+  render();
+})();
+
 // Secure online submission. Only active when the form was built with
 // data-apply-endpoint (config.applyOnlineEnabled). Serializes the whole form
 // into labelled sections + a flat values map, attaches the Turnstile token, and

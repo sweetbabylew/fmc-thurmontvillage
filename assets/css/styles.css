@@ -1176,6 +1176,16 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; }
 .app-panel { background: rgba(47, 74, 50, .06); border: 1px solid rgba(47, 74, 50, .18); border-radius: 10px; padding: 1rem 1.1rem .35rem; margin: .25rem 0 1.25rem; }
 .app-panel .app-note-plain { color: var(--ink); }
 .app-signature { border-top: 1px dashed var(--line-strong); margin-top: 1rem; padding-top: 1rem; }
+/* Household size limits under the bedroom question, and the warning that
+   assets/js/application.js fills in (also repeated above Submit). */
+.app-occupancy { margin: -.35rem 0 1.1rem; }
+.app-occupancy .field-hint { margin: .35rem 0 .2rem; }
+.app-occupancy-limits { margin: 0 0 .2rem; padding-left: 1.2rem; color: var(--ink-soft); font-size: .95rem; }
+.app-occupancy-warning { background: #FFF6E0; border: 1px solid #E5C77A; color: #5a4310; border-radius: 6px; padding: .8rem 1rem; margin: .8rem 0 1rem; }
+.app-occupancy-warning.is-strong { background: #FBE9E7; border-color: #E4B4AC; color: #7A2416; }
+.app-occupancy-warning p { margin: 0 0 .45rem; }
+.app-occupancy-warning p:first-child { font-weight: 700; }
+.app-occupancy-warning p:last-child { margin-bottom: 0; }
 .money-input { display: flex; align-items: center; gap: .45rem; }
 .money-input .money-sign { font-weight: 700; color: var(--ink-soft); }
 .money-input input { max-width: 12rem; }
