@@ -507,6 +507,9 @@ html:not(.has-nav-js) .nav-group:focus-within .nav-dropdown { display: block; }
   background: var(--bg-alt);
 }
 .media-row-photo img { width: 100%; height: auto; display: block; }
+/* CoStar's licensed photos ("source": "costar") must be shown whole, watermark
+   included: a small corner radius keeps the card look without clipping it. */
+.home-photo.photo-whole, .media-row-photo.photo-whole { border-radius: 4px; }
 .media-row-body { flex: 1 1 320px; }
 .media-row-body h2, .media-row-body h3 { margin-top: 0; }
 .media-row-body p { max-width: 55ch; }
